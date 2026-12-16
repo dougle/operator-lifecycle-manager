@@ -15,6 +15,7 @@ fi
 version=$1
 chartdir=$2
 values=$3
+pkgdir=$4
 
 OLM_RELEASE_IMG_REF=$(go run util/image-canonical-ref/main.go ${IMAGE_REPO}:${version})
 OPM_IMAGE_REF=$(go run util/image-canonical-ref/main.go ${OPERATOR_REGISTRY_IMAGE})
@@ -41,3 +42,12 @@ mkdir -p "${chartdir}"
 go tool helm template -n olm -f "${values}" --include-crds --output-dir "${charttmpdir}" "${charttmpdir}"
 
 cp -R "${charttmpdir}"/olm/{templates,crds}/. "${chartdir}"
+
+# clear previous templates
+rm -rf "${charttmpdir}"/olm
+
+# copy over values with resolved image refs
+cp $values "${charttmpdir}/values.yaml"
+
+# package up the chart with resolved values
+go tool helm package "${charttmpdir}" --destination "${pkgdir}"

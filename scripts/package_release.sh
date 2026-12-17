@@ -4,11 +4,12 @@ set -o errexit
 set -o nounset
 set -o pipefail
 
-if [[ ${#@} -lt 3 ]]; then
-    echo "Usage: $0 semver chart values"
+if [[ ${#@} -lt 4 ]]; then
+    echo "Usage: $0 semver chart values package"
     echo "* semver: semver-formatted version for this package"
     echo "* chart: the directory to output the chart"
     echo "* values: the values file"
+    echo "* package: the directory to output the packaged chart"
     exit 1
 fi
 

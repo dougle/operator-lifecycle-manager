@@ -63,7 +63,7 @@ jobs:
             deploy/upstream/quickstart/crds.yaml \
             deploy/upstream/quickstart/olm.yaml \
             deploy/upstream/quickstart/install.sh \
-            deploy/upstream/olm-${{ env.IMAGE_TAG }}.tgz \
+            deploy/olm-${{ env.IMAGE_TAG }}.tgz \
             --clobber
         env:
           GH_TOKEN: ${{ github.token }}

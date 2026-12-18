@@ -45,7 +45,7 @@ jobs:
           args: release --rm-dist ${{ github.event_name == 'pull_request' && '--snapshot' || '' }}
         env:
           GITHUB_TOKEN: ${{ github.token }}
-          IMAGE_REPO: quay.io/operator-framework/olm
+          IMAGE_REPO: ${{ vars.IMAGE_REPO || 'quay.io/operator-framework/olm' }}
           PKG: github.com/operator-framework/operator-lifecycle-manager
 
       # The below steps depend on a image being present in a image registry
